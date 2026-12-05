@@ -26,7 +26,7 @@ it merges.
 - [x] Ownership inventory with claimed targets, approved delegations, waivers.
 - [x] Deterministic text, JSON and SARIF 2.1.0 renderers.
 - [x] `scan`, `providers`, `rules` commands with `0/1/2` exit codes.
-- [x] 141-test suite including an offline-import guard.
+- [x] 191-test suite including an offline-import guard.
 - [x] CI workflow: pytest, ruff `E,F,W,S,B`, semgrep `p/default`, SARIF gate.
 - [x] Documentation, examples and adversarial fixtures.
 

@@ -39,7 +39,7 @@ takeover oracle.
   `--zone`, `--inventory`, `--format`, `--output`, `--fail-on`,
   `--min-severity`, `--now`, `--strict-unresolved`.
 - Exit codes `0` (pass), `1` (gate failure), `2` (usage/input error).
-- 141-test suite including adversarial fixtures and an offline-import guard.
+- 191-test suite including adversarial fixtures and an offline-import guard.
 - GitHub Actions CI: pytest, `ruff check --select E,F,W,S,B`,
   `semgrep --config p/default --error`, and a SARIF upload gate. Actions pinned
   to full commit SHAs.
