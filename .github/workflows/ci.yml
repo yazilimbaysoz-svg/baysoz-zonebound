@@ -63,6 +63,9 @@ jobs:
       - name: Set up Python 3.13
         run: uv python install 3.13
 
+      - name: Create virtual environment
+        run: uv venv
+
       - name: Install project
         run: uv pip install -e .
 
