@@ -1,0 +1,31 @@
+# Maintained by Baysöz Labs <baysozlabs@proton.me>
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Reports
+*.sarif
+zonebound-report.json
+zonebound-report.txt
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+
+# uv lockfile (library, zero runtime dependencies)
+uv.lock

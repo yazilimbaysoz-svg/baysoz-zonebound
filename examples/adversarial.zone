@@ -1,0 +1,42 @@
+; zonebound adversarial fixture — Baysöz Labs <baysozlabs@proton.me>
+$ORIGIN example.com.
+$TTL 3600
+
+@   IN SOA ns1.example.com. hostmaster.example.com. (
+        2026120501 ; serial
+        7200       ; refresh
+        3600       ; retry
+        1209600    ; expire
+        300 )      ; minimum
+
+@            IN NS    ns1.example.com.
+@            IN NS    ns2.example.com.
+ns1          IN A     192.0.2.53
+ns2          IN A     192.0.2.54
+
+; Direct dangling CNAME to a provider-hosted target.
+www          IN CNAME old.github.io.
+
+; Alias chain that terminates at an unclaimed provider target.
+blog         IN CNAME alias.example.com.
+alias        IN CNAME orphan.herokuapp.com.
+app          IN A     192.0.2.80
+
+; Illegal CNAME structures.
+loop1        IN CNAME loop2.example.com.
+loop2        IN CNAME loop1.example.com.
+multi        IN CNAME app.example.com.
+multi        IN TXT   "coexisting data"
+
+; Mail configuration with a provider MX and a claimed alias.
+@            IN MX    10 mail.mailgun.org.
+mail         IN A     192.0.2.25
+
+; Overly permissive CAA plus a wildcard without issuewild.
+@            IN CAA   0 issue ";"
+*.edge       IN CNAME wild.netlify.app.
+
+; Delegation to an in-bailiwick nameserver with glue, and an external one.
+dev          IN NS    ns1.dev.example.com.
+ns1.dev      IN A     192.0.2.60
+legacy       IN NS    ns1.otherdns.net.

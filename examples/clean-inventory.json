@@ -1,0 +1,6 @@
+{
+  "x-attribution": "Baysöz Labs <baysozlabs@proton.me>",
+  "owned_domains": ["example.com"],
+  "authoritative_nameservers": ["ns1.example.com"],
+  "require_caa": true
+}

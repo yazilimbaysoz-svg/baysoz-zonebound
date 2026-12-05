@@ -1,0 +1,21 @@
+; zonebound clean fixture — Baysöz Labs <baysozlabs@proton.me>
+$ORIGIN example.com.
+$TTL 300
+
+@      IN SOA   ns1.example.com. hostmaster.example.com. (
+                 2026120501 ; serial
+                 7200       ; refresh
+                 3600       ; retry
+                 1209600    ; expire
+                 300 )      ; minimum
+
+@      IN NS    ns1.example.com.
+@      IN CAA   0 issue "letsencrypt.org"
+@      IN CAA   0 issuewild "letsencrypt.org"
+@      IN CAA   0 iodef "mailto:security@example.com"
+@      IN MX    10 mail.example.com.
+
+ns1    IN A     192.0.2.53
+www    IN CNAME app.example.com.
+app    IN A     192.0.2.80
+mail   IN A     192.0.2.25

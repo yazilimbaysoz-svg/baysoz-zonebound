@@ -1,0 +1,7 @@
+; Maintained by Baysöz Labs <baysozlabs@proton.me>
+$ORIGIN apex.test.
+@ IN SOA ns1.apex.test. hostmaster.apex.test. 1 2 3 4 5
+@ IN NS ns1.apex.test.
+@ IN CNAME target.apex.test.
+ns1 IN A 192.0.2.1
+target IN A 192.0.2.2

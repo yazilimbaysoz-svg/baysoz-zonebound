@@ -1,0 +1,19 @@
+{
+  "x-attribution": "Baysöz Labs <baysozlabs@proton.me>",
+  "version": 1,
+  "owned_domains": ["example.com"],
+  "claimed_targets": ["old.github.io", "app.herokuapp.com"],
+  "approved_delegations": {
+    "legacy.example.com": ["ns1.otherdns.net."]
+  },
+  "authoritative_nameservers": ["ns1.example.com", "ns2.example.com"],
+  "require_caa": true,
+  "waivers": [
+    {
+      "rule": "DANGLING_MX_PROVIDER",
+      "name": "example.com",
+      "reason": "MX is fronted by an approved gateway pending migration",
+      "expires": "2027-06-01"
+    }
+  ]
+}

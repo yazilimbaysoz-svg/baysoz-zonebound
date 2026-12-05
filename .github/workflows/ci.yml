@@ -1,0 +1,82 @@
+# Maintained by Baysöz Labs <baysozlabs@proton.me>
+name: CI — Baysöz Labs
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  quality:
+    name: Quality gates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Create virtual environment
+        run: uv venv
+
+      - name: Install project
+        run: uv pip install -e .
+
+      - name: Install test and security tooling
+        run: uv pip install pytest ruff semgrep
+
+      - name: Test suite
+        run: uv run pytest -q
+
+      - name: Lint (E,F,W,S,B)
+        run: uv run ruff check --select E,F,W,S,B .
+
+      - name: Security scan (semgrep p/default)
+        run: uv run semgrep --config p/default --error .
+
+      - name: Attribution banner
+        run: uv run zonebound --version
+
+  dns-gate:
+    name: DNS delegation gate
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Install project
+        run: uv pip install -e .
+
+      - name: Scan clean example zone
+        run: |
+          uv run zonebound scan \
+            --zone examples/clean.zone \
+            --inventory examples/clean-inventory.json \
+            --format sarif \
+            --output zonebound.sarif
+
+      - name: Upload SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
+        with:
+          sarif_file: zonebound.sarif
+          category: zonebound

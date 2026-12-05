@@ -1,0 +1,9 @@
+; Maintained by Baysöz Labs <baysozlabs@proton.me>
+$ORIGIN example.com.
+$TTL 1h
+@ IN SOA ns1.example.com. hostmaster.example.com. 1 2 3 4 5
+  IN NS ns1.example.com.
+ns1 IN A 192.0.2.1
+alias IN A 192.0.2.2
+mx IN MX 10 alias.example.com.
+$INCLUDE include-child.inc

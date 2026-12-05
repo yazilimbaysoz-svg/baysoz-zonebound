@@ -1,0 +1,6 @@
+# Maintained by Baysöz Labs <baysozlabs@proton.me>
+.venv/
+.git/
+build/
+dist/
+*.egg-info/
